@@ -66,7 +66,7 @@ class WebAppContext(MilleGrillesBusContext):
 
         # Loading a separate web key/cert
         self.__logger.debug("Load web certificate %s" % configuration.cert_path)
-        ssl_context = ssl.SSLContext()
+        ssl_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         try:
             web_cert_path = configuration.web_cert_path
             web_key_path = configuration.web_key_path
@@ -75,7 +75,7 @@ class WebAppContext(MilleGrillesBusContext):
             files = "%s or %s" % (configuration.web_cert_path, configuration.web_key_path)
             raise ConfigurationFileError(files)
 
-        ssl_context.verify_mode = False
+        ssl_context.verify_mode = ssl.VerifyMode.CERT_NONE
 
         return ssl_context
 
