@@ -7,4 +7,4 @@ python-socketio>=5.19,<6
 aiohttp-session==2.12.1
 
 --extra-index-url https://libs.millegrilles.com/python/dist
-millegrilles-messages>=2026.8.41
+millegrilles-messages>=2026.8.43
