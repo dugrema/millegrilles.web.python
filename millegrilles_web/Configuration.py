@@ -87,4 +87,5 @@ class WebAppConfiguration(MilleGrillesBusConfiguration):
         config = WebAppConfiguration()
         _parse_command_line()
         config.parse_config()
+        config.reload(fail_fast=True)
         return config

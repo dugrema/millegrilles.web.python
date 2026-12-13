@@ -1,4 +1,4 @@
-FROM nexus.maple.maceroc.com/docker_millegrilles/millegrilles/messages_python:2026.9.49 AS stage1
+FROM nexus.maple.maceroc.com/docker_millegrilles/millegrilles/messages_python:2026.9.53 AS stage1
 
 ARG PIP_INDEX_URL=https://pypi.org/simple/
 ARG PIP_TRUSTED_HOST=pypi.org
@@ -22,8 +22,6 @@ ARG VBUILD=2026.9.0
 ARG PIP_INDEX_URL=https://pypi.org/simple/
 ARG PIP_TRUSTED_HOST=pypi.org
 
-EXPOSE 80 443
-
 # Creer repertoire app, copier fichiers
 COPY . $BUILD_FOLDER
 
@@ -32,7 +30,8 @@ COPY . $BUILD_FOLDER
 #    PIP_RETRIES=0 \
 #    PIP_NO_INDEX=true
 
-RUN cd $BUILD_FOLDER/  && \
-    python3 ./setup.py install
+RUN cd $BUILD_FOLDER/ && \
+    pip install .  \
+    && pip list
 
-CMD ["-m", "server", "--verbose"]
+CMD ["-m", "server"]

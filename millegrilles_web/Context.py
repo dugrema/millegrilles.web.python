@@ -66,7 +66,7 @@ class WebAppContext(MilleGrillesBusContext):
             return super().ssl_context
 
         # Loading a separate web key/cert
-        self.__logger.info(f"Using custom web certificates {configuration.cert_path} for web connetor")
+        self.__logger.info(f"Using custom web certificates {configuration.cert_path} for web connector")
         ssl_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         try:
             web_cert_path = configuration.web_cert_path
